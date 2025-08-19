@@ -1,15 +1,93 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import RootHeader from "./layouts/RootHeader";
+import RootFooter from "./layouts/RootFooter";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+// Neue Montreal font family
+const neueMontreal = localFont({
+  src: [
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-Light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-LightItalic.otf",
+      weight: "300",
+      style: "italic",
+    },
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-Regular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-Italic.otf",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-Medium.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-MediumItalic.otf",
+      weight: "500",
+      style: "italic",
+    },
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/neue_montreal/NeueMontreal-BoldItalic.otf",
+      weight: "700",
+      style: "italic",
+    },
+  ],
+  variable: "--font-neue-montreal",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+// Pangram Sans font family
+const pangramSans = localFont({
+  src: [
+    {
+      path: "./fonts/pangram_sans/PPPangramSans-Light.otf",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/pangram_sans/PPPangramSans-CompactRegular.otf",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/pangram_sans/PPPangramSans-Medium.otf",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/pangram_sans/PPPangramSans-NarrowSemibold.otf",
+      weight: "600",
+      style: "normal",
+    },
+    {
+      path: "./fonts/pangram_sans/PPPangramSans-Bold.otf",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/pangram_sans/PPPangramSans-ExtraboldItalic.otf",
+      weight: "800",
+      style: "italic",
+    },
+  ],
+  variable: "--font-pangram-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -24,11 +102,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <RootHeader />
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${neueMontreal.variable} ${pangramSans.variable} antialiased`}
       >
         {children}
       </body>
+      <RootFooter />
     </html>
   );
 }

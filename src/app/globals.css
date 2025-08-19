@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #151310;
+  --foreground: #fff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-neue-montreal: var(--font-neue-montreal);
+  --font-pangram-sans: var(--font-pangram-sans);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +22,88 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-neue-montreal), Arial, Helvetica, sans-serif;
+}
+
+@utility container {
+  padding-inline: 1.5rem;
+  margin-inline: auto;
+  max-width: 100%;
+  width: 100%;
+
+  @media (width >= theme(--breakpoint-sm)) {
+    padding-inline: 2rem;
+  }
+  @media (width >= theme(--breakpoint-md)) {
+    padding-inline: 2rem;
+  }
+  @media (width >= theme(--breakpoint-lg)) {
+    padding-inline: 2.5rem;
+    max-width: 1280px;
+  }
+}
+
+@utility h2 {
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 600;
+  font-family: var(--font-pangram-sans), sans-serif;
+  text-transform: uppercase;
+
+  @media (width >= theme(--breakpoint-md)) {
+    font-size: 3rem;
+  }
+
+  @media (width >= theme(--breakpoint-lg)) {
+    font-size: 4rem;
+  }
+}
+
+@layer base {
+  button {
+    @apply cursor-pointer;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-pangram-sans text-balance;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply bg-white text-[#222] text-base leading-[110%] tracking-[-0.005em] font-medium 
+    px-3.5 py-2.5 rounded-sm flex items-center text-center gap-2 transition-colors duration-250;
+
+    &:hover {
+      @apply bg-[#FCF1E4];
+    }
+
+    &.btn-secondary {
+      @apply bg-[#222] text-white;
+
+      &:hover {
+        @apply bg-[#333];
+      }
+    }
+  }
+}
+
+/* Global styles */
+
+.animate-logo-loop {
+  animation: logo-loop 15s linear infinite;
+}
+
+@keyframes logo-loop {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-25%);
+  }
 }
